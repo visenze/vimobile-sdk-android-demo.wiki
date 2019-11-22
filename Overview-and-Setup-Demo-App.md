@@ -2,7 +2,7 @@ This is a demo application that demonstrates the on-device object detection and 
 
 If you already have the access to our SDKs, you can follow the steps to setup the demo and try it!
 
-# 1 Copy and config videtection SDK
+# 1 Download and config videtection SDK
 
 Request the download url. Then you can download the `videtection-sdk-android-camera-x.x.x.aar` lib and place it to the `/libs` directory.
 
