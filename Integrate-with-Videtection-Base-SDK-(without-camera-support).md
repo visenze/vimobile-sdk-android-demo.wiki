@@ -60,3 +60,58 @@ List<ViBoundingBox> detectedBox = detectFrame(frame, width, height, rotate);
 |width   |int    |frame width  |
 |height  |int    |frame height   |
 |rotate  |int    |orientation   |
+
+## 3.3 config ignored categories
+
+During initializing, you can provide a list of categories for the tag_group that you want the detection algorithms to ignore:
+
+```java
+
+List<String> ignoredCategoryForTestTagGroup = new ArrayList<>(Arrays.asList("bag"));
+Map<String, List<String>> ignoredCategories = new HashMap<>();
+ignoredCategories.put("general_product", ignoredCategoryForTestTagGroup);
+
+ViDetectionSDKManager.getInstance()
+        .setIgnoredCategory(ignoredCategories)
+        .initWithToken(applicationContext, "token",
+        (code, message) -> {
+            if (code != Code.SUCCESS.getCode()) {
+                Log.d(TAG, "failed to init sdk: " + message);
+            } else {
+                Log.d(TAG, "successfully authenticated and initalized");
+            }
+        }
+);
+
+```
+
+Current supported tag_group and list of categories:
+
+**general_product**
+
+```
+bag
+belt
+bottle
+bottom
+dress
+ethnic_wear
+eyewear
+furniture
+gloves
+headwear
+jewelry
+onepiece
+outerwear
+package
+product_item
+scarf
+shoe
+skirt
+swimwear
+tie
+top
+underwear_bottom
+underwear_top
+watch
+```
