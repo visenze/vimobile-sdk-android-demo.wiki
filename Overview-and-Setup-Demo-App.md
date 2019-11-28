@@ -4,17 +4,17 @@ If you already have the access to our SDKs, you can follow the steps to setup th
 
 # 1 Download and config videtection SDK
 
-Request the download url. Then you can download the `videtection-sdk-android-camera-x.x.x.aar` lib and place it to the `/libs` directory.
+Request the download url. Then you can download the `videtection-sdk-android-camera-x.x.x.aar` lib and place it to the `/libs` directory (you can create the libs directory if it does not exist).
 
 # 2 Config the videtection SDK project demo token
 
-Get your `SHA1 Certificate fingerprints` on your dev machine (the follow command) and share it with us, we will generate a demo token for you:
+Get your `SHA1 Certificate fingerprints` on your dev machine (the follow command) and share it with us, we will generate a demo activation token for you:
 
 ```
 keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
 ```
 
-Place the demo token in `main/res/values/strings.xml`:
+Place the demo activation token in `main/res/values/strings.xml`:
 
 ```xml
 <string name="videtection_token">YOUR_ACTIVATION_TOKEN</string>
