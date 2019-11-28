@@ -8,7 +8,13 @@ Request the download url. Then you can download the `videtection-sdk-android-cam
 
 # 2 Config the videtection SDK project demo token
 
-Request a demo token and place it in `main/res/values/strings.xml`:
+Get your `SHA1 Certificate fingerprints` on your dev machine (the follow command) and share it with us, we will generate a demo token for you:
+
+```
+keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
+```
+
+Place the demo token in `main/res/values/strings.xml`:
 
 ```xml
 <string name="videtection_token">YOUR_ACTIVATION_TOKEN</string>
