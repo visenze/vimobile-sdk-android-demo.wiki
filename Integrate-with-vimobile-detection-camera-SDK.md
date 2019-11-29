@@ -69,8 +69,8 @@ List of code
 |Code   |Message   |Code No.   |
 |---|---|---|
 |SUCCESS   |Successfully initialize the SDK   |0   |
-|ACTIVATE_LICENSE_CONNECT_TO_AUTH_SERVER_FAIL   |Not authorized, failed to activate the SDK   |100   |
-|ACTIVATE_LICENSE_CONNECT_TO_AUTH_SERVER_NOT_AUTH   |Failed to connect to auth server   |101   |
+|ACTIVATE_LICENSE_CONNECT_TO_AUTH_SERVER_FAIL   |Failed to connect to auth server   |100   |
+|ACTIVATE_LICENSE_CONNECT_TO_AUTH_SERVER_NOT_AUTH   |Not authorized by the auth server: [reason]  |101   |
 |ACTIVATE_LICENSE_DEVICE_INVALID   |Invalid policy, failed to activate the SDK   |102   |
 |ACTIVATE_LICENSE_DEVICE_EXPIRED   |License expires, failed to activate the SDK   |103   |
 |ACTIVATE_LICENSE_DEVICE_VERSION_NOT_SUPPORT   |Android SDK version is not supported, failed to activate the SDK   |104   |
