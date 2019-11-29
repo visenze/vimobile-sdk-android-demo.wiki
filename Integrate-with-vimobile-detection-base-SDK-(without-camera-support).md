@@ -20,7 +20,7 @@ When the application start, call the following method to initialize the SDK:
 
 ```java
 
-ViDetectionSDKManager.getInstance().initWithToken(
+ViMobileSDKManager.getInstance().initWithToken(
         applicationContext, "token", 
         (code, message) -> {
             if (code != Code.SUCCESS.getCode()) {
@@ -71,7 +71,7 @@ List<String> ignoredCategoryForTestTagGroup = new ArrayList<>(Arrays.asList("bag
 Map<String, List<String>> ignoredCategories = new HashMap<>();
 ignoredCategories.put("general_product", ignoredCategoryForTestTagGroup);
 
-ViDetectionSDKManager.getInstance()
+ViMobileSDKManager.getInstance()
         .setIgnoredCategory(ignoredCategories)
         .initWithToken(applicationContext, "token",
         (code, message) -> {
