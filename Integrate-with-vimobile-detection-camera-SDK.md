@@ -159,7 +159,7 @@ CameraSourcePreview::getCameraSource::getRotation()
 
 ## 3.2 config ignored categories
 
-During initializing, you can provide a list of categories for the tag_group that you want the detection algorithms to ignore:
+During initializing, you can provide a list of categories for the model that you want the detection algorithms to ignore:
 
 ```java
 
@@ -181,7 +181,7 @@ ViMobileSDKManager.getInstance()
 
 ```
 
-Current supported tag_group and list of categories:
+Current supported model and list of categories:
 
 **general_product**
 
