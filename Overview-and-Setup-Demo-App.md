@@ -1,12 +1,12 @@
-This is a demo application that demonstrates the on-device object detection and on-cloud image search by integrating visenze's videtection SDK and visearch SDK. If you are interested to try out this demo, please contact our visenze's support to require the access to our SDKs.
+This is a demo application that demonstrates the on-device object detection and on-cloud image search by integrating visenze's vimobile SDK and visearch SDK. If you are interested to try out this demo, please contact our visenze's support to require the access to our SDKs.
 
 If you already have the access to our SDKs, you can follow the steps to setup the demo and try it!
 
-# 1 Download and config videtection SDK
+# 1 Download and config vimobile SDK
 
-Request the download url. Then you can download the `videtection-sdk-android-camera-x.x.x.aar` lib and place it to the `/libs` directory (you can create the libs directory if it does not exist).
+Request the download url. Then you can download the `vimobile-sdk-android-camera-x.x.x.aar` lib and place it to the `/libs` directory (you can create the libs directory if it does not exist).
 
-# 2 Config the videtection SDK project demo token
+# 2 Config the vimobile SDK project demo token
 
 Get your `SHA1 Certificate fingerprints` on your dev machine (the follow command) and share it with us, we will generate a demo activation token for you:
 
