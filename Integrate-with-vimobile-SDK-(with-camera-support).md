@@ -1,6 +1,6 @@
-This SDK `videtection-sdk-android-camera-x.x.x.aar` handles on-device detection and camera preview rendering. It enclose the frame processing logic in a background async task and expose the frame processing handler as an interface to allow customized rendering logic to be implemented. 
+This SDK `vimobile-sdk-android-camera-x.x.x.aar` handles on-device detection and camera preview rendering. It enclose the frame processing logic in a background async task and expose the frame processing handler as an interface to allow customized rendering logic to be implemented. 
 
-If you want to have more control of the camera behavior or use a different source as input (e.g. video source), you can try to integrate with our base SDK which does not have camera module enclosed. You can find the integration guide [here](https://github.com/visenze/videtection-sdk-android-demo/wiki/Integrate-with-Videtection-Base-SDK-(without-camera-support))
+If you want to have more control of the camera behavior or use a different source as input (e.g. video source), you can try to integrate with our base SDK which does not have camera module enclosed. You can find the integration guide [here](https://github.com/visenze/videtection-sdk-android-demo/wiki/Integrate-with-Vimobile-Base-SDK-(without-camera-support))
 
 # 1 Include dependencies
 
@@ -8,7 +8,7 @@ If you want to have more control of the camera behavior or use a different sourc
 
 Download our SDK package file from our dashboard after you register your application successfully. The package file will be like:
 
-`videtection-sdk-android-camera-x.x.x.aar`
+`vimobile-sdk-android-camera-x.x.x.aar`
 
 ## 1.2 config the gradle build file
 
