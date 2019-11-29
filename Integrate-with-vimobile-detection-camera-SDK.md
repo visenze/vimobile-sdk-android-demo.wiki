@@ -1,6 +1,6 @@
 This SDK `vimobile-sdk-android-camera-x.x.x.aar` handles on-device detection and camera preview rendering. It enclose the frame processing logic in a background async task and expose the frame processing handler as an interface to allow customized rendering logic to be implemented. 
 
-If you want to have more control of the camera behavior or use a different source as input (e.g. video source), you can try to integrate with our base SDK which does not have camera module enclosed. You can find the integration guide [here](https://github.com/visenze/videtection-sdk-android-demo/wiki/Integrate-with-Vimobile-Base-SDK-(without-camera-support))
+If you want to have more control of the camera behavior or use a different source as input (e.g. video source), you can try to integrate with our base SDK which does not have camera module enclosed. You can find the integration guide [here](https://github.com/visenze/vimboile-sdk-android-demo/wiki/Integrate-with-Vimobile-Base-SDK-(without-camera-support))
 
 # 1 Include dependencies
 
@@ -44,7 +44,7 @@ When the application start, call the following method to initialize the SDK:
 
 ```java
 
-ViDetectionSDKManager.getInstance().initWithToken(
+ViMobileSDKManager.getInstance().initWithToken(
         applicationContext, "token",
         (code, message) -> {
             if (code != Code.SUCCESS.getCode()) {
@@ -167,7 +167,7 @@ List<String> ignoredCategoryForTestTagGroup = new ArrayList<>(Arrays.asList("bag
 Map<String, List<String>> ignoredCategories = new HashMap<>();
 ignoredCategories.put("general_product", ignoredCategoryForTestTagGroup);
 
-ViDetectionSDKManager.getInstance()
+ViMobileSDKManager.getInstance()
         .setIgnoredCategory(ignoredCategories)
         .initWithToken(applicationContext, "token",
         (code, message) -> {
