@@ -17,7 +17,7 @@ keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -sto
 Place the demo activation token in `main/res/values/strings.xml`:
 
 ```xml
-<string name="videtection_token">YOUR_ACTIVATION_TOKEN</string>
+<string name="vimobile_token">YOUR_ACTIVATION_TOKEN</string>
 
 ```
 
