@@ -4,7 +4,7 @@ If you want to have more controls of the camera or change your source of input (
 
 ## 1.1 Request the access to the SDK and activation token. The package file will be like:
 
-`videtection-sdk-android-x.x.x.aar`
+`vimobile-sdk-android-x.x.x.aar`
 
 ## 1.2 put the local library file in ../libs folder of your project
 
