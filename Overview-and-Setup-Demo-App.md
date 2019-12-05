@@ -4,7 +4,7 @@ If you already have the access to our SDKs, you can follow the steps to setup th
 
 # 1 Download and config vimobile SDK
 
-Request the download url. Then you can download the `vimobile-detection-camera-x.x.x.aar` lib and place it to the `/libs` directory (you can create the libs directory if it does not exist).
+Request the download url. Then you can download the `vimobile-detection-camera-x.x.x.aar` lib and place it to the `/libs` directory (you can create the libs directory if it does not exist). Please clean and rebuild the project if there's an update of aar SDK.
 
 # 2 Config the vimobile SDK project demo token
 
