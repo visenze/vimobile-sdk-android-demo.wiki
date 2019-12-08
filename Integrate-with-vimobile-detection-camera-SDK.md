@@ -1,23 +1,21 @@
-This SDK `vimobile-detection-camera-x.x.x.aar` handles on-device detection and camera preview rendering. It enclose the frame processing logic in a background async task and expose the frame processing handler as an interface to allow customized rendering logic to be implemented. 
+This SDK (`vimobile-detection-camera-x.x.x.aar`) handles on-device detection and camera preview rendering. It encloses the frame processing logic in a background async task and exposes the frame processing handler as an interface to allow customized rendering logic to be implemented. 
 
-If you want to have more control of the camera behavior or use a different source as input (e.g. video source), you can try to integrate with our base SDK which does not have camera module enclosed. You can find the integration guide [here](https://github.com/visenze/vimobile-sdk-android-demo/wiki/Integrate-with-vimobile-detection-base-SDK-(without-camera-support))
+If you want to have more control of the camera behavior or to use a different source as the input (e.g. a video source), you can try to integrate with our base SDK which does not have the camera module enclosed. You can find [the integration guide here](https://github.com/visenze/vimobile-sdk-android-demo/wiki/Integrate-with-vimobile-detection-base-SDK-(without-camera-support))
 
 # 1 Include dependencies
 
-## 1.1 download library
+## 1.1 Download library
 
-Download our SDK package file from our dashboard after you register your application successfully. The package file will be like:
+Download the SDK package file (`vimobile-detection-camera-x.x.x.aar`) from our dashboard after you have successfully registered your application.
 
-`vimobile-detection-camera-x.x.x.aar`
+## 1.2 Config the gradle build file
 
-## 1.2 config the gradle build file
-
-Put the local library file in `/libs` folder of your project and add below dependency:
+Place the local library file in the `/libs` folder of your project, and add the following dependency:
 
 ```groovy
 dependencies {
 
-    // visenze lib dependencies
+    // ViSenze lib dependencies
     implementation 'com.visenze:visearch-android:1.3.8'
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
     
@@ -27,9 +25,9 @@ dependencies {
 
 # 2 Integration
 
-## 2.1 add permission
+## 2.1 Add permissions
 
-Add the following permissions into your AndroidManifest.xml file:
+Add the following permissions to your `AndroidManifest.xml` file:
 
 ```xml
     <uses-permission android:name="android.permission.INTERNET" />
@@ -38,9 +36,9 @@ Add the following permissions into your AndroidManifest.xml file:
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 ```
 
-## 2.2 initialization
+## 2.2 Initialization
 
-When the application start, call the following method to initialize the SDK:
+When the application starts, call the following method to initialize the SDK:
 
 ```java
 
@@ -60,8 +58,8 @@ ViMobileSDKManager.getInstance().initWithToken(
 |Parameter Name   |Type   |Description   |
 |---|---|---|
 |applicationContext   |Context   |Android application Context object   |
-|token   |String   |auth token get after your application registration successful   |
-|callback   |InitWithTokenCallback   |A callback function to indicate if this initial success or not, function(code, message) {}   |
+|token   |String   |Auth token received after your application registration is successful   |
+|callback   |InitWithTokenCallback   |A callback function to indicate whether this inialization was successful, `function(code, message) {}`   |
 
 
 List of code
@@ -77,9 +75,9 @@ List of code
 |LOAD_MODEL_ERROR   |Failed to load model   |900   |
 
 
-## 2.3 define the UI element
+## 2.3 Define the UI element
 
-In the activity layout xml file, where you are going to implement the camera with detection feature, place this UI element:
+Place this UI element in the activity layout xml file in which you are going to implement the camera-with-detection feature:
 
 ```xml
 <com.visenze.videtection.camera.CameraSourcePreview
@@ -89,16 +87,15 @@ In the activity layout xml file, where you are going to implement the camera wit
 
 </com.visenze.videtection.camera.CameraSourcePreview>
 ```
-
-Then in the activity class, you can reference to this element as:
+In the activity class, you can reference this element as follows:
 
 ```java
 private CameraSourcePreview preview = findViewById(R.id.detection_camera_preview);
 ```
 
-## 2.4 implement the preview frame processor
+## 2.4 Implement the preview frame processor
 
-`CameraSourcePreview` requires a customized frame processor to handle the detection result rendering. You should create a `CustomizedFrameProcessor` extend from `ViFrameProcessor` to customize the UI behaviour:
+`CameraSourcePreview` requires a customized frame processor to handle the detection result rendering. You should create a `CustomizedFrameProcessor` extending `ViFrameProcessor` to customize the UI behaviour:
 
 
 ```java
@@ -119,7 +116,7 @@ The `onSuccess()` method will output the following information:
 |---|---|---|
 |image   |ViImage    |This object contains the output frame data: frame byte array data and meta information   |
 |boxes   |List<ViBoundingBox>    |This is the list of detected bounding boxes   |
-|graphicOverlay   |GraphicOverlay    |A view which renders a series of custom graphics to be overlaid on top of an associated preview. The creator can add graphics objects, update the objects, and remove them, triggering the appropriate drawing and invalidation within the view.   |
+|graphicOverlay   |GraphicOverlay    |A view which renders a series of custom graphics to be overlaid on top of an associated preview. The creator can add, update, and remove graphics objects, triggering the appropriate drawing and invalidation within the view.   |
 
 Then assign the `CustomizedFrameProcessor` object to the `CameraSourcePreview`:
 
@@ -129,21 +126,21 @@ preview.setFrameProcessor(customizedFrameProcessor);
 
 # 3 Supporting Configurations
 
-## 3.1 handle camera preview state and detection state
+## 3.1 Handle camera preview state and detection state
 
-The following method provide the control of the camera and should be managed in your application's flow and the activity's lifecycle
+The following methods provide control of the camera and should be managed in your application's flow and the activity's lifecycle
 
 ```java
 // start the camera preview, set startProcessing to true to attach a frame processor to process the preview image data
 CameraSourcePreview::start(boolean startProcessing)
 
-// stop camera preview.
+// stop camera preview
 CameraSourcePreview::stop()
 
 // release camera, should be called in activity onPause method
 CameraSourcePreview::release()
 
-// take picture pictureCallback is the compressed image byte data in JPEG format
+// take picture, pictureCallback is the compressed image byte data in JPEG format
 CameraSourcePreview::getCameraSource::takePicture(Camera.PictureCallback pictureCallback)
 
 // update flash status
@@ -157,9 +154,9 @@ CameraSourcePreview::getCameraSource::stopProcessing()
 CameraSourcePreview::getCameraSource::getRotation()
 ```
 
-## 3.2 config ignored categories
+## 3.2 Config ignored categories
 
-During initializing, you can provide a list of categories for the model that you want the detection algorithms to ignore:
+During initialization, you can provide a list of categories for the model that you want the detection algorithms to ignore:
 
 ```java
 
@@ -212,9 +209,9 @@ underwear_top
 watch
 ```
 
-## 3.3 enable motion sensor to auto rotate the detected frame
+## 3.3 Enable the motion sensor to auto-rotate the detected frame
 
-The visual-based detection and search quality is effected by the orientation of the image. Therefore it is important that we get the correct orientation of the device when processing the frames. It it recommended that the developers can handle both portrait and landscape mode of the camera in your application. However, if your application is constrained in one orientation, you can also turn on the motion sensor orientation detection provided in the SDK. You can simply do this when you place the camera UI element in the layout xml:
+The visual-based detection and search quality is affected by the orientation of the image. Therefore it is important that we get the correct orientation of the device when processing the frames. We recommend that you handle both portrait and landscape camera modes in your application. However, if your application is constrained to one orientation, you can also turn on the motion sensor orientation detection provided in the SDK. You can simply do this when you place the camera UI element in the layout xml:
 
 ```xml
 <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -235,4 +232,4 @@ The visual-based detection and search quality is effected by the orientation of 
     ...
 ```
 
-After turning on the motion sensor, the detected frames will be automatically rotated to align with the detected orientation of the device regardless of the application is in portrait or landscape mode.
+After turning on the motion sensor, the detected frames will be automatically rotated to align with the detected orientation of the device, regardless of whether the application itself is in portrait or landscape mode.
