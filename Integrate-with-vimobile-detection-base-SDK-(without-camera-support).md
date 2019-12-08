@@ -1,14 +1,14 @@
-If you want to have more controls of the camera or change your source of input (e.g. video processing). You can integrate with the low-level SDK which does not contains the camera module and expose the interfaces for bitmap and frame byte array processing.
+If you want to have more control of the camera or change your source of input (e.g. video processing), you can integrate with the low-level SDK which does not contain the camera module. Instead, it exposes the interfaces for bitmap and frame byte array processing.
 
 # 1 Include dependencies
 
-## 1.1 Request the access to the SDK and activation token. The package file will be like:
+## 1.1 Request access to the SDK and the activation token. The package file will look like this:
 
 `vimobile-detection-base-x.x.x.aar`
 
-## 1.2 put the local library file in ../libs folder of your project
+## 1.2 Put the local library file in the `../libs` folder of your project
 
-## 1.3 add below dependency in your project gradle file
+## 1.3 Add the following dependency to your project's gradle file
 
 ```groovy
 implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
@@ -16,7 +16,7 @@ implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
 
 # 2 Initialization
 
-When the application start, call the following method to initialize the SDK:
+When the application starts, call the following method to initialize the SDK:
 
 ```java
 
@@ -35,7 +35,7 @@ ViMobileSDKManager.getInstance().initWithToken(
 
 # 3 Interface Specs
 
-## 3.1 single bitmap image as source for detection
+## 3.1 Single bitmap image as source for detection
 
 ```java
 List<ViBoundingBox> detectedBox = detect(bitmap);
@@ -43,10 +43,10 @@ List<ViBoundingBox> detectedBox = detect(bitmap);
 
 |Parameter Name   |Type   |Description   |
 |---|---|---|
-|bitmap   |Bitmap    |image bitmap   |
+|bitmap   |Bitmap    |Image bitmap   |
 
 
-## 3.2 camera frame as source for detection
+## 3.2 Camera frame as source for detection
 
 ```java
 
@@ -56,14 +56,14 @@ List<ViBoundingBox> detectedBox = detectFrame(frame, width, height, rotate);
 
 |Parameter Name   |Type   |Description   |
 |---|---|---|
-|frame   |byte[]    |camera frame input   |
-|width   |int    |frame width  |
-|height  |int    |frame height   |
-|rotate  |int    |orientation   |
+|frame   |byte[]    |Camera frame input   |
+|width   |int    |Frame width  |
+|height  |int    |Frame height   |
+|rotate  |int    |Orientation   |
 
-## 3.3 config ignored categories
+## 3.3 Config ignored categories
 
-During initializing, you can provide a list of categories for the model that you want the detection algorithms to ignore:
+During initialization, you can provide a list of categories for the model that you want the detection algorithms to ignore:
 
 ```java
 
