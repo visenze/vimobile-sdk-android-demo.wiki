@@ -211,7 +211,7 @@ watch
 
 ## 3.3 Enable the motion sensor to auto-rotate the detected frame
 
-The visual-based detection and search quality is affected by the orientation of the image. Therefore it is important that we get the correct orientation of the device when processing the frames. We recommend that you handle both portrait and landscape camera modes in your application. However, if your application is constrained to one orientation, you can also turn on the motion sensor orientation detection provided in the SDK. You can simply do this when you place the camera UI element in the layout xml:
+The detection and search quality will be affected by the orientation of the image. Therefore it is important to get the correct device orientation when processing the frames. If your application does not do it, you can turn on the motion sensor orientation detection provided in the SDK. You can simply do this when you place the camera UI element in the layout xml:
 
 ```xml
 <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -232,4 +232,4 @@ The visual-based detection and search quality is affected by the orientation of 
     ...
 ```
 
-After turning on the motion sensor, the detected frames will be automatically rotated to align with the detected orientation of the device, regardless of whether the application itself is in portrait or landscape mode.
+After turning on the motion sensor, the frames will be automatically rotated to align with the detected orientation of the device to ensure high quality visual detection and search.
