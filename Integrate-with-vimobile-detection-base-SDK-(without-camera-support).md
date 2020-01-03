@@ -61,6 +61,8 @@ List<ViBoundingBox> detectedBox = detectFrame(frame, width, height, rotate);
 |height  |int    |Frame height   |
 |rotate  |int    |Orientation   |
 
+The detection and search quality will be affected by the orientation of the image. Therefore it is important to get the correct image orientation when processing the frames. You can utilize the motion sensor to get the device orientation if your application has not done it yet. 
+
 ## 3.3 Config ignored categories
 
 During initialization, you can provide a list of categories for the model that you want the detection algorithms to ignore:
