@@ -97,7 +97,6 @@ belt
 bottle
 bottom
 dress
-ethnic_wear
 eyewear
 furniture
 gloves
@@ -106,7 +105,6 @@ jewelry
 onepiece
 outerwear
 package
-product_item
 scarf
 shoe
 skirt
@@ -116,4 +114,6 @@ top
 underwear_bottom
 underwear_top
 watch
+ethnic_wear (Indian and fusion wear)
+product_item (other categories)
 ```
