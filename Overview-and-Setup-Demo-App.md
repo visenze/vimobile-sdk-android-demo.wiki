@@ -4,17 +4,17 @@ If you are interested to try out this demo, please contact ViSenze support to ga
 
 # 1 Download and config ViMobile SDK
 
-Request the download URL. Then you can download the `vimobile-detection-camera-x.x.x.aar` library and place it in the `/libs` directory (creating the directory if it does not exist). Please clean and rebuild the project if there's an update to our SDK.
+Download the `vimobile-detection-camera-x.x.x.aar` library from the dashboard and place it in the `/libs` directory (creating the directory if it does not exist). Please clean and rebuild the project if there's an update to our SDK.
 
 # 2 Config the ViMobile SDK project demo token
 
-Find out your `SHA1 Certificate fingerprints` on your dev machine with the following command:
+Register your `SHA1 Certificate fingerprints` to the demo app project. You can find out your fingerprints on your dev machine with the following command:
 
 ```
 keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android
 ```
 
-Share the token with us, and we will generate a demo activation token for you. Place the demo activation token in `main/res/values/strings.xml`:
+Copy the demo activation token from the demo app project page and place the it in `main/res/values/strings.xml`:
 
 ```xml
 <string name="vimobile_token">YOUR_ACTIVATION_TOKEN</string>
