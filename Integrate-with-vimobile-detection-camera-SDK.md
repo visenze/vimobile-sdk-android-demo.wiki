@@ -234,3 +234,14 @@ The detection and search quality will be affected by the orientation of the imag
 ```
 
 After turning on the motion sensor, the frames will be automatically rotated to align with the detected orientation of the device to ensure high quality visual detection and search.
+
+## 3.4 Enable obfuscation and config prodguard-rules
+
+If you are building release version of the app, please add the following config in the `prodguard-rule.pro` file in order for the library to function normally:
+
+```
+-keep class com.visenze.** { *; }
+-keep interface com.visenze.** { *; }
+-keep class io.jsonwebtoken.** { *; }
+-keep interface io.jsonwebtoken.** { *; }
+```
