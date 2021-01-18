@@ -117,3 +117,14 @@ watch
 ethnic_wear (Indian and fusion wear)
 product_item (other categories)
 ```
+
+## 3.4 Enable obfuscation and config prodguard-rules
+
+If you are building release version of the app, please add the following config in the `prodguard-rule.pro` file in order for the library to function normally:
+
+```
+-keep class com.visenze.** { *; }
+-keep interface com.visenze.** { *; }
+-keep class io.jsonwebtoken.** { *; }
+-keep interface io.jsonwebtoken.** { *; }
+```
